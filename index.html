@@ -33,14 +33,11 @@
       /* Typography (Pretendard = TPS 대체 서체, design.md 서술 기준) */
       --font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Apple SD Gothic Neo", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-      --typo-display-1: 56px/1.30 700;
-      --typo-h1: 28px/1.30 700;
       --typo-h2: 24px/1.30 700;
       --typo-title-1: 18px/1.45 600; /* 카드 타이틀 */
       --typo-body-1: 17px/1.50 400;
       --typo-body-2: 15px/1.50 400; /* 기본 본문 */
       --typo-body-3: 13px/1.50 400;
-      --typo-label-l: 17px/1.25 700;
       --typo-label-m: 15px/1.25 600;
       --typo-caption: 12px/1.40 500;
       --typo-caption-s: 11px/1.40 500;
@@ -53,22 +50,17 @@
       --radius-xl: 16px; /* 카드, XL 버튼 */
       --radius-2xl: 20px;
       --radius-3xl: 24px;
-      --radius-4xl: 32px;
       --radius-full: 999px;
 
       /* Spacing (4px base) */
-      --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
       --space-4: 16px;
       --space-5: 20px;
       --space-6: 24px;  /* 화면 outer padding */
-      --space-7: 28px;
       --space-8: 32px;
       --space-10: 40px;
       --space-12: 48px;
-      --space-16: 64px;
-      --space-20: 80px;
 
       /* Elevation (평면 기본; floating/modal 표면에만) */
       --shadow-1: 0 1px 2px oklch(0.155 0.060 261 / 0.04), 0 1px 1px oklch(0.155 0.060 261 / 0.04);
@@ -172,6 +164,99 @@
       max-width: 64ch;
     }
 
+    /* Stat band (추정: 실제 집계 연동 전 표시용 스냅숏) */
+    .stat-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+
+    .stat-tile {
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6) var(--space-5);
+      box-shadow: var(--shadow-1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .stat-label {
+      font-size: var(--typo-caption);
+      font-weight: 600;
+      color: var(--color-grey-700);
+    }
+
+    .stat-value {
+      font-size: var(--typo-label-m);
+      font-weight: 700;
+      color: var(--color-grey-900);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.010em;
+    }
+
+    .stat-caption {
+      font-size: var(--typo-caption-s);
+      color: var(--color-grey-500);
+    }
+
+    /* Filter chips (인터랙티브 토글) */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: 34px;
+      padding: 0 var(--space-4);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-full);
+      background: var(--color-white);
+      color: var(--color-grey-700);
+      font-size: var(--typo-caption);
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+    }
+
+    .filter-chip:focus-visible {
+      outline: 1.5px solid var(--color-blue-500);
+      outline-offset: 2px;
+    }
+
+    .filter-chip:hover:not([data-active]) {
+      border-color: var(--color-grey-500);
+      background: var(--color-grey-100);
+    }
+
+    .filter-chip:active:not([data-active])::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-press-overlay);
+      border-radius: var(--radius-full);
+      pointer-events: none;
+    }
+
+    .filter-chip[data-active="true"] {
+      background: var(--color-grey-900);
+      color: var(--color-white);
+      border-color: var(--color-grey-900);
+      box-shadow: var(--shadow-1);
+    }
+
+    .filter-chip[data-active="true"]:hover {
+      background: var(--color-grey-800); /* 추정: design.md에 grey-800 active-hover 명시 없음 */
+      border-color: var(--color-grey-800);
+    }
+
     /* Subject grid */
     .subject-grid {
       display: grid;
@@ -191,6 +276,17 @@
       color: inherit;
       transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), transform var(--dur-fast) var(--ease);
       box-shadow: var(--shadow-1);
+      animation: cardIn var(--dur-base) var(--ease) backwards;
+    }
+
+    .subject-card:nth-child(1) { animation-delay: 60ms; }
+    .subject-card:nth-child(2) { animation-delay: 120ms; }
+    .subject-card:nth-child(3) { animation-delay: 180ms; }
+    .subject-card:nth-child(4) { animation-delay: 240ms; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .subject-card:focus-visible {
@@ -200,8 +296,9 @@
     }
 
     .subject-card:hover {
-      border-color: var(--color-grey-500);
+      border-color: var(--color-blue-500);
       box-shadow: var(--shadow-2);
+      transform: translateY(-2px);
     }
 
     .subject-card:active:not(:disabled) {
@@ -315,33 +412,8 @@
       margin: 0;
     }
 
-    /* Loading (3-dot loader, 바운스/오버슈트 없음) */
-    .loader {
-      display: inline-flex;
-      gap: var(--space-1);
-      align-items: center;
-      justify-content: center;
-    }
-
-    .loader-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--radius-full);
-      background: var(--color-grey-500);
-      animation: pulse var(--dur-base) var(--ease) infinite alternate;
-    }
-
-    .loader-dot:nth-child(2) { animation-delay: 60ms; }
-    .loader-dot:nth-child(3) { animation-delay: 120ms; }
-
-    @keyframes pulse {
-      from { transform: scale(1); opacity: 1; }
-      to   { transform: scale(0.6); opacity: 0.5; }
-    }
-
     /* Empty / Error states */
-    .empty-state,
-    .error-state {
+    .empty-state {
       text-align: center;
       padding: var(--space-16) var(--space-6);
     }
@@ -377,6 +449,10 @@
       .subject-card {
         padding: var(--space-6) var(--space-5);
       }
+      .stat-band {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
       .site-footer {
         flex-direction: column;
         align-items: flex-start;
@@ -406,11 +482,45 @@
       <p class="site-lede">과목을 선택하고 문제를 풀어요. 채점·해설·오답노트로 틀린 문제를 다시 안 틀리게 복습할 수 있어요.</p>
     </header>
 
+    <!-- Stat band (추정: 실제 학습 데이터 연동 전 고정 스냅숏) -->
+    <section class="stat-band" aria-label="학습 현황 요약">
+      <div class="stat-tile">
+        <span class="stat-label">등록 과목</span>
+        <span class="stat-value">4</span>
+        <span class="stat-caption">기말고사 대비</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">총 문제 수</span>
+        <span class="stat-value">336</span>
+        <span class="stat-caption">문항 기준 추정치</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">자동 채점</span>
+        <span class="stat-value">4과목</span>
+        <span class="stat-caption">해설 포함</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">오답노트</span>
+        <span class="stat-value">지원</span>
+        <span class="stat-caption">틀린 문제만 모아요</span>
+      </div>
+    </section>
+
+    <!-- Filter chips (인터랙티브 토글) -->
+    <div class="filter-row" role="group" aria-label="과목 필터">
+      <button type="button" class="filter-chip" data-active="true" data-filter="all" onclick="toggleFilter(this, 'all')">전체</button>
+      <button type="button" class="filter-chip" data-filter="finance" onclick="toggleFilter(this, 'finance')">창업재무관리</button>
+      <button type="button" class="filter-chip" data-filter="digital" onclick="toggleFilter(this, 'digital')">디지털융합</button>
+      <button type="button" class="filter-chip" data-filter="stats" onclick="toggleFilter(this, 'stats')">기초통계</button>
+      <button type="button" class="filter-chip" data-filter="marketing" onclick="toggleFilter(this, 'marketing')">디지털 마케팅</button>
+    </div>
+
+    <!-- Subject grid -->
     <section aria-label="과목 선택">
       <ul class="subject-grid" role="list">
         <!-- 1. 창업재무관리 -->
         <li>
-          <a href="창업재무관리_기말.html" class="subject-card" aria-label="창업재무관리 기말고사 문제은행으로 이동">
+          <a href="창업재무관리_기말.html" class="subject-card" data-category="finance" aria-label="창업재무관리 기말고사 문제은행으로 이동">
             <div class="subject-card__inner">
               <span class="subject-chip">기말고사</span>
               <h2 class="subject-title">창업재무관리</h2>
@@ -426,7 +536,7 @@
 
         <!-- 2. 디지털융합 -->
         <li>
-          <a href="디지털융합_기말.html" class="subject-card" aria-label="디지털융합 기말고사 문제은행으로 이동">
+          <a href="디지털융합_기말.html" class="subject-card" data-category="digital" aria-label="디지털융합 기말고사 문제은행으로 이동">
             <div class="subject-card__inner">
               <span class="subject-chip">기말고사</span>
               <h2 class="subject-title">디지털융합</h2>
@@ -442,7 +552,7 @@
 
         <!-- 3. 기초통계 -->
         <li>
-          <a href="기초통계_기말.html" class="subject-card" aria-label="기초통계 기말고사 문제은행으로 이동">
+          <a href="기초통계_기말.html" class="subject-card" data-category="stats" aria-label="기초통계 기말고사 문제은행으로 이동">
             <div class="subject-card__inner">
               <span class="subject-chip">기말고사</span>
               <h2 class="subject-title">기초통계</h2>
@@ -458,7 +568,7 @@
 
         <!-- 4. 디지털 마케팅 -->
         <li>
-          <a href="디지털_마케팅_기말.html" class="subject-card" aria-label="디지털 마케팅 기말고사 문제은행으로 이동">
+          <a href="디지털_마케팅_기말.html" class="subject-card" data-category="marketing" aria-label="디지털 마케팅 기말고사 문제은행으로 이동">
             <div class="subject-card__inner">
               <span class="subject-chip">기말고사</span>
               <h2 class="subject-title">디지털 마케팅</h2>
@@ -479,6 +589,48 @@
       <p class="footer-note">모바일·데스크톱에서 모두 이용할 수 있어요.</p>
     </footer>
   </div>
+
+  <script>
+    /* ================================================================
+       Filter chip 상호작용 (바닐라 JS)
+       - 클릭 시 해당 카테고리 카드만 남기고 나머지는 숨김
+       - '전체' 클릭 시 모든 카드 표시
+       - active 상태: {colors.grey-900} 배경 + 흰 텍스트 flip (TDS chip active 패턴)
+       ================================================================ */
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.subject-card');
+
+    function toggleFilter(el, category) {
+      // active 상태 토글
+      chips.forEach(c => c.setAttribute('data-active', 'false'));
+      el.setAttribute('data-active', 'true');
+
+      // 카드 표시/숨김 (opacity 기반, 200ms 이내 모션)
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        if (match) {
+          card.style.display = 'block';
+          // 재입장 애니메이션 효과
+          card.style.animation = 'none';
+          card.offsetHeight; /* reflow */
+          card.style.animation = null;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 키보드 접근성: Enter/Space로 필터 칩 작동
+    chips.forEach(chip => {
+      chip.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const category = chip.dataset.filter;
+          toggleFilter(chip, category);
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

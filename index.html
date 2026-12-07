@@ -34,7 +34,7 @@
       --font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Apple SD Gothic Neo", Roboto, "Helvetica Neue", Arial, sans-serif;
 
       --typo-h2: 24px/1.30 700;
-      --typo-title-1: 18px/1.45 600; /* 카드 타이틀 */
+      --typo-title-1: 18px/1.45 600; /* 섹션 타이틀, 카드 타이틀 */
       --typo-body-1: 17px/1.50 400;
       --typo-body-2: 15px/1.50 400; /* 기본 본문 */
       --typo-body-3: 13px/1.50 400;
@@ -49,7 +49,6 @@
       --radius-l: 14px;
       --radius-xl: 16px; /* 카드, XL 버튼 */
       --radius-2xl: 20px;
-      --radius-3xl: 24px;
       --radius-full: 999px;
 
       /* Spacing (4px base) */
@@ -60,12 +59,10 @@
       --space-6: 24px;  /* 화면 outer padding */
       --space-8: 32px;
       --space-10: 40px;
-      --space-12: 48px;
 
       /* Elevation (평면 기본; floating/modal 표면에만) */
       --shadow-1: 0 1px 2px oklch(0.155 0.060 261 / 0.04), 0 1px 1px oklch(0.155 0.060 261 / 0.04);
       --shadow-2: 0 4px 12px oklch(0.155 0.060 261 / 0.06), 0 1px 2px oklch(0.155 0.060 261 / 0.04);
-      --shadow-3: 0 12px 32px oklch(0.155 0.060 261 / 0.10), 0 2px 6px oklch(0.155 0.060 261 / 0.06);
 
       /* Motion */
       --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -164,45 +161,115 @@
       max-width: 64ch;
     }
 
-    /* Stat band (추정: 실제 집계 연동 전 표시용 스냅숏) */
-    .stat-band {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-4);
-      margin-bottom: var(--space-10);
-    }
-
-    .stat-tile {
+    /* Schedule card */
+    .schedule-card {
       background: var(--color-white);
       border: 1px solid var(--color-grey-200);
       border-radius: var(--radius-xl);
-      padding: var(--space-6) var(--space-5);
+      padding: var(--space-8);
       box-shadow: var(--shadow-1);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
+      margin-bottom: var(--space-10);
     }
 
-    .stat-label {
-      font-size: var(--typo-caption);
+    .schedule-title {
+      margin: 0 0 var(--space-6);
+      font-size: var(--typo-title-1);
       font-weight: 600;
-      color: var(--color-grey-700);
-    }
-
-    .stat-value {
-      font-size: var(--typo-label-m);
-      font-weight: 700;
       color: var(--color-grey-900);
-      font-variant-numeric: tabular-nums;
       letter-spacing: -0.010em;
     }
 
-    .stat-caption {
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-grey-100); /* 추정: schedule divider 명시 없음 */
+      transition: background-color var(--dur-base) var(--ease);
+      cursor: default;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-row:hover {
+      background-color: var(--color-grey-50); /* 추정 */
+    }
+
+    .schedule-date {
+      font-size: var(--typo-label-m);
+      font-weight: 700;
+      color: var(--color-blue-500);
+      font-variant-numeric: tabular-nums;
+      min-width: 70px;
+    }
+
+    .schedule-day {
       font-size: var(--typo-caption-s);
+      color: var(--color-grey-500);
+      margin-left: var(--space-2);
+    }
+
+    .schedule-subjects {
+      color: var(--color-grey-900);
+      font-size: var(--typo-body-2);
+      flex: 1;
+    }
+
+    .schedule-subjects .excluded {
       color: var(--color-grey-500);
     }
 
-    /* Filter chips (인터랙티브 토글) */
+    .tag-excluded {
+      font-size: var(--typo-caption-s);
+      font-weight: 600;
+      color: var(--color-grey-700);
+      background: var(--color-grey-100);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-full);
+      padding: 2px 8px;
+      margin-left: var(--space-3);
+    }
+
+    /* Notice card (예외 안내) */
+    .notice-card {
+      background: var(--color-grey-100);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6) var(--space-8);
+      margin-bottom: var(--space-10);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .notice-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--color-grey-200);
+      color: var(--color-grey-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .notice-text {
+      font-size: var(--typo-body-2);
+      color: var(--color-grey-700);
+      margin: 0;
+    }
+
+    /* Filter chips */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -412,28 +479,6 @@
       margin: 0;
     }
 
-    /* Empty / Error states */
-    .empty-state {
-      text-align: center;
-      padding: var(--space-16) var(--space-6);
-    }
-
-    .empty-title {
-      margin: var(--space-4) 0 var(--space-2);
-      font-size: var(--typo-title-1);
-      font-weight: 600;
-      color: var(--color-grey-900);
-    }
-
-    .empty-desc {
-      margin: 0 0 var(--space-6);
-      font-size: var(--typo-body-2);
-      color: var(--color-grey-700);
-      max-width: 48ch;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
     /* Responsive (권장 분기점: design.md 공식 토큰 아님) */
     @media (max-width: 640px) {
       .wrap {
@@ -442,16 +487,16 @@
       .site-header {
         padding: var(--space-8) 0 var(--space-6);
       }
+      .schedule-card,
+      .notice-card {
+        padding: var(--space-6) var(--space-5);
+      }
       .subject-grid {
         grid-template-columns: 1fr;
         gap: var(--space-4);
       }
       .subject-card {
         padding: var(--space-6) var(--space-5);
-      }
-      .stat-band {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
       }
       .site-footer {
         flex-direction: column;
@@ -479,34 +524,53 @@
         <span class="brand-mark" aria-hidden="true">Q</span>
         <span class="brand-name">문제은행</span>
       </a>
-      <p class="site-lede">과목을 선택하고 문제를 풀어요. 채점·해설·오답노트로 틀린 문제를 다시 안 틀리게 복습할 수 있어요.</p>
+      <p class="site-lede">시험 날짜와 과목을 확인하고, 문제은행으로 들어가 문제를 풀어요.</p>
     </header>
 
-    <!-- Stat band (추정: 실제 학습 데이터 연동 전 고정 스냅숏) -->
-    <section class="stat-band" aria-label="학습 현황 요약">
-      <div class="stat-tile">
-        <span class="stat-label">등록 과목</span>
-        <span class="stat-value">4</span>
-        <span class="stat-caption">기말고사 대비</span>
-      </div>
-      <div class="stat-tile">
-        <span class="stat-label">총 문제 수</span>
-        <span class="stat-value">336</span>
-        <span class="stat-caption">문항 기준 추정치</span>
-      </div>
-      <div class="stat-tile">
-        <span class="stat-label">자동 채점</span>
-        <span class="stat-value">4과목</span>
-        <span class="stat-caption">해설 포함</span>
-      </div>
-      <div class="stat-tile">
-        <span class="stat-label">오답노트</span>
-        <span class="stat-value">지원</span>
-        <span class="stat-caption">틀린 문제만 모아요</span>
-      </div>
+    <!-- 시험 일정 카드 -->
+    <section class="schedule-card" aria-label="기말고사 일정">
+      <h2 class="schedule-title">기말고사 일정</h2>
+      <ul class="schedule-list" role="list">
+        <li class="schedule-row">
+          <span class="schedule-date">8일</span>
+          <span class="schedule-day">화</span>
+          <span class="schedule-subjects">의사소통능력(서술형 · 문제은행 없음) · 기초통계</span>
+          <span class="tag-excluded">기초통계: 문제은행 있음</span>
+        </li>
+        <li class="schedule-row">
+          <span class="schedule-date">9일</span>
+          <span class="schedule-day">수</span>
+          <span class="schedule-subjects">쿱스피킹 · 디지털융합개론(추가 중)</span>
+          <span class="tag-excluded">디지털융합: 추가 중</span>
+        </li>
+        <li class="schedule-row">
+          <span class="schedule-date">10일</span>
+          <span class="schedule-day">목</span>
+          <span class="schedule-subjects">창업재무관리 · 디지털마케팅 전략</span>
+          <span class="tag-excluded">문제은행 있음</span>
+        </li>
+        <li class="schedule-row">
+          <span class="schedule-date">11일</span>
+          <span class="schedule-day">금</span>
+          <span class="schedule-subjects">경제학원론 · 농업농촌농협의 이해(서술형 · 문제은행 없음)</span>
+          <span class="tag-excluded">경제학원론: 문제은행 있음</span>
+        </li>
+        <li class="schedule-row">
+          <span class="schedule-date">14일</span>
+          <span class="schedule-day">월</span>
+          <span class="schedule-subjects">협동조합법(서술형 · 문제은행 없음)</span>
+          <span class="tag-excluded">문제은행 없음</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- Filter chips (인터랙티브 토글) -->
+    <!-- 예외 안내 카드 -->
+    <div class="notice-card" aria-label="문제은행 제외 과목 안내">
+      <span class="notice-mark" aria-hidden="true">i</span>
+      <p class="notice-text">협동조합법, 농업농촌농협의 이해, 의사소통능력은 서술형 평가라 문제은행에 없어요. 디지털융합은 지금 추가 중이에요.</p>
+    </div>
+
+    <!-- 필터 칩 행 -->
     <div class="filter-row" role="group" aria-label="과목 필터">
       <button type="button" class="filter-chip" data-active="true" data-filter="all" onclick="toggleFilter(this, 'all')">전체</button>
       <button type="button" class="filter-chip" data-filter="finance" onclick="toggleFilter(this, 'finance')">창업재무관리</button>
@@ -515,7 +579,7 @@
       <button type="button" class="filter-chip" data-filter="marketing" onclick="toggleFilter(this, 'marketing')">디지털 마케팅</button>
     </div>
 
-    <!-- Subject grid -->
+    <!-- 과목 카드 그리드 -->
     <section aria-label="과목 선택">
       <ul class="subject-grid" role="list">
         <!-- 1. 창업재무관리 -->
@@ -601,16 +665,13 @@
     const cards = document.querySelectorAll('.subject-card');
 
     function toggleFilter(el, category) {
-      // active 상태 토글
       chips.forEach(c => c.setAttribute('data-active', 'false'));
       el.setAttribute('data-active', 'true');
 
-      // 카드 표시/숨김 (opacity 기반, 200ms 이내 모션)
       cards.forEach(card => {
         const match = category === 'all' || card.dataset.category === category;
         if (match) {
           card.style.display = 'block';
-          // 재입장 애니메이션 효과
           card.style.animation = 'none';
           card.offsetHeight; /* reflow */
           card.style.animation = null;
